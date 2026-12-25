@@ -26,6 +26,21 @@
       const y = ((f.y + t * f.v) % 1.1 - 0.05) * H, x = f.x * W + Math.sin(t * 0.8 + f.ph) * 30, r = Math.sin(t + f.ph) * 0.9;
       c.save(); c.translate(x, y); c.rotate(r); c.fillStyle = 'rgba(255,240,210,.75)'; c.beginPath(); c.moveTo(0, -f.s); c.bezierCurveTo(f.s * .45, -f.s * .6, f.s * .4, f.s * .5, 0, f.s); c.bezierCurveTo(-f.s * .5, f.s * .4, -f.s * .4, -f.s * .6, 0, -f.s); c.fill(); c.restore();
     });
+    // Icarus silhouette climbing toward the sun (backlit)
+    {
+      const P = 16, u = (t % P) / P, e = u * u * (3 - 2 * u);
+      const x0 = W * 0.08, y0 = H * 0.78, x1 = sx - R * 0.2, y1 = sy + R * 0.25;
+      const x = x0 + (x1 - x0) * e, y = y0 + (y1 - y0) * e - Math.sin(u * Math.PI) * H * 0.06;
+      const sc = Math.min(W, H) / 900 * (2.7 - 1.5 * e), a = Math.min(1, u * 6) * Math.min(1, (1 - u) * 5);
+      c.save(); c.translate(x, y); c.rotate(-0.55 + 0.1 * Math.sin(t)); c.scale(sc, sc); c.globalAlpha = a * 0.92; c.fillStyle = '#1b0b0e';
+      const fl = Math.sin(t * 5.5), ky = Math.cos(0.6 + fl * 0.9);
+      const wingS = (dx, al) => { c.globalAlpha = a * al; for (let k = 0; k < 9; k++) { const v = k / 8, bx = -18 * v + dx, by = -70 * ky * v, len = 30 + 40 * v; c.save(); c.translate(bx - len * 0.45, by); c.beginPath(); c.ellipse(0, 0, len / 2, 5 + 2 * (1 - v), 0.12, 0, 7); c.fill(); c.restore(); } };
+      wingS(6, 0.7);
+      c.globalAlpha = a * 0.92; c.beginPath(); c.ellipse(0, 2, 20, 7, 0, 0, 7); c.fill(); c.beginPath(); c.arc(25, -4, 7.5, 0, 7); c.fill();
+      c.lineWidth = 5; c.lineCap = 'round'; c.strokeStyle = '#1b0b0e'; c.beginPath(); c.moveTo(-14, 4); c.quadraticCurveTo(-28, 9, -40, 7 + 3 * Math.sin(t * 4)); c.stroke(); c.beginPath(); c.moveTo(12, 0); c.quadraticCurveTo(24, -6, 34, -10); c.stroke();
+      wingS(0, 0.92);
+      c.restore(); c.globalAlpha = 1;
+    }
     // sea line
     const hz = H * 0.86; const sg = c.createLinearGradient(0, hz, 0, H); sg.addColorStop(0, 'rgba(15,42,74,.0)'); sg.addColorStop(0.2, 'rgba(15,42,74,.85)'); sg.addColorStop(1, '#070b18'); c.fillStyle = sg; c.fillRect(0, hz - 10, W, H - hz + 10);
     c.strokeStyle = 'rgba(255,190,110,.35)'; c.lineWidth = 1.5;
