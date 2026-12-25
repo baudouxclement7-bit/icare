@@ -18,6 +18,9 @@ const AU = (() => {
   }
   async function unlock() {
     init();
+    // iPhone silent switch mutes Web Audio unless the page holds a "playback" audio session
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+    try { if (!window.__keepAlive) { const el = new Audio('audio/silence.mp3'); el.loop = true; el.setAttribute('playsinline', ''); el.volume = 0.01; window.__keepAlive = el; el.play().catch(() => 0); } } catch (e) {}
     if (ctx.state !== 'running') await Promise.race([ctx.resume(), new Promise(r => setTimeout(r, 400))]);
     // iOS: play a silent buffer inside the gesture
     const b = ctx.createBuffer(1, 1, 22050), s = ctx.createBufferSource(); s.buffer = b; s.connect(ctx.destination); s.start(0);
