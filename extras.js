@@ -29,7 +29,7 @@
     // Icarus silhouette climbing toward the sun (backlit)
     {
       const P = 16, u = (t % P) / P, e = u * u * (3 - 2 * u);
-      const x0 = W * 0.08, y0 = H * 0.78, x1 = sx - R * 0.2, y1 = sy + R * 0.25;
+      const x0 = -W * 0.12, y0 = H * 0.3, x1 = sx - R * 0.2, y1 = sy + R * 0.25;
       const x = x0 + (x1 - x0) * e, y = y0 + (y1 - y0) * e - Math.sin(u * Math.PI) * H * 0.06;
       const sc = Math.min(W, H) / 900 * (2.7 - 1.5 * e), a = Math.min(1, u * 6) * Math.min(1, (1 - u) * 5);
       c.save(); c.translate(x, y); c.rotate(-0.55 + 0.1 * Math.sin(t)); c.scale(sc, sc); c.globalAlpha = a * 0.92; c.fillStyle = '#1b0b0e';
