@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b18">
+<title>ICARE — le garçon qui a volé</title>
+<meta name="description" content="Un mini-documentaire interactif : le mythe d'Icare raconté en peintures, en voix et en vol.">
+<meta property="og:title" content="ICARE — le garçon qui a volé">
+<meta property="og:description" content="Écoute l'histoire. Puis vole. Ni trop haut, ni trop bas.">
+<meta property="og:image" content="img/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62..125,400..900&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Cinzel:wght@500..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+<!-- ================= INTRO ================= -->
+<section id="hero">
+  <canvas id="heroSky"></canvas>
+  <div class="hero-inner">
+    <p class="kicker">Mythologie grecque · un récit en 11 temps</p>
+    <h1 class="title"><span>I</span><span>C</span><span>A</span><span>R</span><span>E</span></h1>
+    <p class="sub">Le garçon qui a <em>vraiment</em> volé.</p>
+    <div class="start">
+      <button id="btnSound" class="btn primary">▶&nbsp; Regarder avec le son</button>
+      <button id="btnSilent" class="btn ghost">Lire en silence</button>
+    </div>
+    <p class="hint">Mets le son. Puis laisse-toi porter — ou fais défiler.</p>
+  </div>
+  <div class="scrollcue" aria-hidden="true"><span></span></div>
+</section>
+
+<!-- ================= STORY (filled by app.js) ================= -->
+<main id="story"></main>
+
+<!-- ================= GAME ================= -->
+<section id="gameIntro" class="panel">
+  <p class="kicker">Chapitre interactif</p>
+  <h2 class="big">À TOI<br><em>de voler.</em></h2>
+  <p class="lead">Dédale t'a fait des ailes. Tape pour battre des ailes.<br>
+  Trop haut&nbsp;: <b class="g">la cire fond</b>. Trop bas&nbsp;: <b class="b">l'écume alourdit tes plumes</b>.</p>
+  <button id="btnPlay" class="btn primary">Décoller</button>
+  <p class="best" id="bestLine"></p>
+</section>
+
+<div id="game" hidden>
+  <canvas id="gameCanvas"></canvas>
+  <div class="hud">
+    <div class="dist"><span id="hudDist">0</span><small> m</small></div>
+    <div class="meters">
+      <div class="meter wax"><i id="mWax"></i><label>CIRE</label></div>
+      <div class="meter wet"><i id="mWet"></i><label>ÉCUME</label></div>
+    </div>
+  </div>
+  <div class="gmsg" id="gmsg"></div>
+  <div class="gover" id="gover" hidden>
+    <p class="kicker" id="goKicker">Fin du vol</p>
+    <h2 class="big" id="goTitle">TROP HAUT.</h2>
+    <p class="lead" id="goText"></p>
+    <p class="score"><span id="goDist">0</span> m <small id="goBest"></small></p>
+    <div class="row">
+      <button id="btnAgain" class="btn primary">Revoler</button>
+      <button id="btnShare" class="btn ghost">Défier un pote</button>
+      <button id="btnQuit" class="btn ghost">Continuer</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= BRUEGEL ================= -->
+<section id="bruegel" class="panel">
+  <p class="kicker">Le détail que personne ne voit</p>
+  <h2 class="big">Où est <em>Icare&nbsp;?</em></h2>
+  <p class="lead">Vers 1560, un tableau attribué à Bruegel raconte la chute… et cache le héros. Trouve-le.</p>
+  <div class="find" id="find">
+    <img src="img/bruegel.webp" alt="Paysage avec la chute d'Icare" draggable="false">
+    <div class="ring" id="ring"></div>
+    <div class="tapmark" id="tapmark"></div>
+  </div>
+  <p class="findmsg" id="findmsg">Touche le tableau là où tu penses le voir.</p>
+  <div class="reveal" id="reveal" hidden>
+    <p>Deux jambes qui s'agitent dans l'eau, en bas à droite. C'est tout.</p>
+    <p>Le laboureur laboure. Le berger regarde ailleurs. Le navire continue sa route.
+    Le monde ne s'arrête pas pour la chute d'un garçon.</p>
+    <p class="quote">« …le soleil brillait comme il le devait<br>sur les jambes blanches disparaissant dans l'eau verte »<br><span>— W. H. Auden, <i>Musée des Beaux-Arts</i>, 1938</span></p>
+  </div>
+</section>
+
+<!-- ================= OUTRO ================= -->
+<section id="outro" class="panel">
+  <h2 class="big">Alors toi…</h2>
+  <p class="lead">tu voles trop haut, ou tu ne décolles jamais&nbsp;?</p>
+  <div class="row">
+    <button class="btn primary" data-a="haut">Trop haut</button>
+    <button class="btn ghost" data-a="jamais">Je décolle jamais</button>
+  </div>
+  <p class="answer" id="answer"></p>
+</section>
+
+<footer id="credits">
+  <p class="kicker">Crédits</p>
+  <p>Récit d'après Ovide, <i>Métamorphoses</i>, VIII. Voix&nbsp;: synthèse ElevenLabs.
+  Animations, jeu et illustrations dessinées en code.</p>
+  <ul id="creditList"></ul>
+  <p class="fine">Fait avec Hermes pour Clément · Noël 2026</p>
+</footer>
+
+<!-- fixed UI -->
+<div id="rail" aria-hidden="true"><div class="track"></div><div class="dot" id="railDot"></div><span>ALTITUDE</span></div>
+<button id="autoBtn" class="fab" hidden aria-label="Lecture automatique">❚❚</button>
+<canvas id="fx"></canvas>
+
+<script src="data.js"></script>
+<script src="audio.js"></script>
+<script src="story.js"></script>
+<script src="game.js"></script>
+<script src="extras.js"></script>
+</body>
+</html>
