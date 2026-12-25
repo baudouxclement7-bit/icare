@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62..125,400..900&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Cinzel:wght@500..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="app.css?v=3">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -102,6 +102,13 @@
   <p class="answer" id="answer"></p>
 </section>
 
+<section id="film" class="panel">
+  <p class="kicker">Version courte · 51 s</p>
+  <h2 class="big">Le <em>film.</em></h2>
+  <p class="lead">Le même récit, en format vertical. À regarder, à partager.</p>
+  <video src="film.mp4" poster="img/film_poster.jpg" controls playsinline preload="none"></video>
+</section>
+
 <footer id="credits">
   <p class="kicker">Crédits</p>
   <p>Récit d'après Ovide, <i>Métamorphoses</i>, VIII. Voix&nbsp;: synthèse ElevenLabs.
@@ -115,10 +122,10 @@
 <button id="autoBtn" class="fab" hidden aria-label="Lecture automatique">❚❚</button>
 <canvas id="fx"></canvas>
 
-<script src="data.js"></script>
-<script src="audio.js"></script>
-<script src="story.js"></script>
-<script src="game.js"></script>
-<script src="extras.js"></script>
+<script src="data.js?v=3"></script>
+<script src="audio.js?v=3"></script>
+<script src="story.js?v=3"></script>
+<script src="game.js?v=3"></script>
+<script src="extras.js?v=3"></script>
 </body>
 </html>
