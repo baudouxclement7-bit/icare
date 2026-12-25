@@ -147,3 +147,6 @@ footer .fine{font-size:11px;opacity:.5;letter-spacing:.08em}
   .stage.shake{animation:none}
   .title span{animation-duration:.01s}
 }
+
+#film{background:linear-gradient(180deg,var(--night),#0b0f1f)}
+#film video{width:min(86vw,46svh);aspect-ratio:9/16;border-radius:18px;background:#000;box-shadow:0 30px 80px -20px rgba(0,0,0,.8),0 0 0 1px rgba(243,233,210,.12)}
