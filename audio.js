@@ -126,5 +126,9 @@ const AU = (() => {
     }
     windGain.gain.setTargetAtTime(level * 0.35, ctx.currentTime, 0.2); windNode._f.frequency.setTargetAtTime(350 + level * 700, ctx.currentTime, 0.3);
   }
-  return { unlock, playVoice, stopVoice, voiceTime, voicePlaying, voiceReady, startMusic, setMusic, sfx, wind, get enabled() { return enabled; }, get ctx() { return ctx; } };
+  // capture hook (used to record the teaser): records exactly what the page plays
+  let rec = null, chunks = [];
+  function recordStart() { const d = ctx.createMediaStreamDestination(); comp.connect(d); chunks = []; rec = new MediaRecorder(d.stream); rec.ondataavailable = e => chunks.push(e.data); rec.start(); return performance.now(); }
+  function recordStop() { return new Promise(res => { rec.onstop = () => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.readAsDataURL(new Blob(chunks, { type: rec.mimeType })); }; rec.stop(); }); }
+  return { recordStart, recordStop, unlock, playVoice, stopVoice, voiceTime, voicePlaying, voiceReady, startMusic, setMusic, sfx, wind, get enabled() { return enabled; }, get ctx() { return ctx; } };
 })();
