@@ -276,5 +276,7 @@
   }
   const ready = document.fonts ? Promise.all(['400 100px Anton', '900 100px Archivo', '800 100px Cinzel', '800 100px "Bodoni Moda"', '900 100px "Bodoni Moda"', 'italic 500 100px "Bodoni Moda"'].map(f => document.fonts.load(f).catch(() => 0))).then(() => document.fonts.ready) : Promise.resolve();
   ready.then(() => { layout(); requestAnimationFrame(frame); });
+  // decode every painting up-front so the first cut to it never janks
+  addEventListener('load', () => { document.querySelectorAll('.shot img').forEach((im, i) => setTimeout(() => im.decode && im.decode().catch(() => 0), 60 * i)); });
   addEventListener('resize', () => { clearTimeout(layout._t); layout._t = setTimeout(layout, 120); });
 })();
