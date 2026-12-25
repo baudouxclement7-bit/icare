@@ -1,0 +1,92 @@
+{
+ "gowy": {
+  "file": "Gowy-icaro-prado.jpg",
+  "license": "Public domain",
+  "w": 2362,
+  "h": 2554
+ },
+ "minos_coin": {
+  "file": "Knosos - 360-330 BC - silver stater - head of Ariadne - Minos - Berlin MK AM.jpg",
+  "license": "CC BY-SA 4.0",
+  "w": 1560,
+  "h": 1560
+ },
+ "laby_coin": {
+  "file": "Knossos stater with labyrinth.jpg",
+  "license": "CC BY-SA 4.0",
+  "w": 1769,
+  "h": 1770
+ },
+ "daedalus_statue": {
+  "file": "Roman era sculpture of Daedalus found in Amman, 2nd to 3rd century CE at Jordan Archaeological Museum.jpg",
+  "license": "CC BY-SA 4.0",
+  "w": 2512,
+  "h": 3382
+ },
+ "leighton": {
+  "file": "Lord Frederick Leighton FLL006.jpg",
+  "license": "Public domain",
+  "w": 1127,
+  "h": 1534
+ },
+ "bruegel": {
+  "file": "Pieter Bruegel de Oude - De val van Icarus.jpg",
+  "license": "Public domain",
+  "w": 2000,
+  "h": 1278
+ },
+ "saraceni_vol": {
+  "file": "Paesaggio con volo di Icaro, Carlo Saraceni 001.JPG",
+  "license": "CC BY-SA 4.0",
+  "w": 1982,
+  "h": 1416
+ },
+ "thijs_wings": {
+  "file": "Pieter Thijs - Daedalus attaching the wings of Icarus.jpeg",
+  "license": "Public domain",
+  "w": 434,
+  "h": 580
+ },
+ "landon": {
+  "file": "Landon-IcarusandDaedalus.jpg",
+  "license": "Public domain",
+  "w": 1534,
+  "h": 2048
+ },
+ "lebrun": {
+  "file": "Charles Le Brun - Daedalus and Icarus - WGA12535.jpg",
+  "license": "Public domain",
+  "w": 836,
+  "h": 1253
+ },
+ "blondel": {
+  "file": "Fall of Icarus Blondel decoration Louvre INV2624.jpg",
+  "license": "Public domain",
+  "w": 2580,
+  "h": 2930
+ },
+ "rubens": {
+  "file": "The Fall of Icarus by Peter Paul Rubens.jpg",
+  "license": "CC BY-SA 4.0",
+  "w": 1602,
+  "h": 1626
+ },
+ "draper": {
+  "file": "Herbert Draper - The Lament for Icarus - Google Art Project.jpg",
+  "license": "Public domain",
+  "w": 2285,
+  "h": 2703
+ },
+ "pompeii": {
+  "file": "The Fall of Icarus, fresco from Pompeii, 40-79 AD.png",
+  "license": "CC BY-SA 4.0",
+  "w": 815,
+  "h": 1200
+ },
+ "saraceni_fall": {
+  "file": "Paesaggio con caduta di Icaro, Carlo Saraceni 001.JPG",
+  "license": "CC BY-SA 4.0",
+  "w": 2022,
+  "h": 1535
+ }
+}
