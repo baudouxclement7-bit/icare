@@ -5,6 +5,7 @@
   const hudDist = $('hudDist'), mWax = $('mWax'), mWet = $('mWet'), gmsg = $('gmsg'), gover = $('gover');
   let W, H, DPR, running = false, state = 'idle', last = 0, raf = 0;
   const BEST_KEY = 'icare_best';
+  const AUTOP = /autopilot/.test(location.search);
   const best = () => +localStorage.getItem(BEST_KEY) || 0;
   const showBest = () => { const b = best(); $('bestLine').textContent = b ? `Record : ${b} m` : ''; };
   showBest();
@@ -43,6 +44,8 @@
     t += dt;
     const k = Math.min(dist / 2600, 1);
     sunLine = H * (0.2 + 0.1 * k); seaLine = H * (0.8 - 0.08 * k);
+    if (AUTOP && state === 'ready' && t > 1.2) flap();
+    if (AUTOP && state === 'play' && P.y > D.y + 8 && P.vy > 40) flap();
     if (state === 'play' || state === 'dying') {
       speed = 230 + 200 * k; dist += speed * dt / 6;
       // physics
